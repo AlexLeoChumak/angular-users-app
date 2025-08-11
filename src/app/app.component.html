@@ -1,0 +1,47 @@
+<main class="users">
+  <h1 class="users__title">Пользователи</h1>
+
+  <div class="users__controls">
+    <input
+      type="text"
+      placeholder="Поиск по имени..."
+      [ngModel]="usersService.searchTerm()"
+      (ngModelChange)="usersService.searchTerm.set($event)"
+      class="users__search"
+    />
+
+    <select
+      [ngModel]="usersService.filter()"
+      (ngModelChange)="usersService.filter.set($event)"
+      class="users__filter"
+    >
+      <option value="all">Показать всех</option>
+      <option value="active">Только активные</option>
+      <option value="inactive">Только неактивные</option>
+    </select>
+  </div>
+
+  <ul class="users__list">
+    @for (user of usersService.filteredUsers(); track user.id) {
+    <li class="users__item" (click)="usersService.selectUser(user)">
+      <span class="users__name">{{ user.name }}</span>
+      <span
+        class="users__badge"
+        [class.users__badge--active]="user.active"
+        [class.users__badge--inactive]="!user.active"
+      >
+        {{ user.active ? "Активен" : "Неактивен" }}
+      </span>
+    </li>
+    } @empty {
+    <li class="users__empty">Нет результатов</li>
+    }
+  </ul>
+
+  @if (usersService.selectedEmail(); as email) {
+  <div class="users__details">
+    <div class="users__details-title">Email выбранного пользователя:</div>
+    <div class="users__email">{{ email }}</div>
+  </div>
+  }
+</main>

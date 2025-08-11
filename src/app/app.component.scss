@@ -1,0 +1,100 @@
+:host {
+  display: block;
+}
+
+.users {
+  max-width: 720px;
+  margin: 2rem auto;
+  padding: 1rem 1.25rem;
+
+  &__title {
+    margin: 0 0 1rem;
+    font-size: 1.75rem;
+  }
+
+  &__controls {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+
+    & > .users__search,
+    & > .users__filter {
+      padding: 0.5rem 0.75rem;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+  }
+
+  &__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #eee;
+    border-radius: 8px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease-in-out;
+
+    & + .users__item {
+      border-top: 1px solid #f2f2f2;
+    }
+
+    &:hover {
+      background-color: #fafafa;
+    }
+  }
+
+  &__name {
+    font-weight: 500;
+  }
+
+  &__badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+
+    &--active {
+      color: #106c28;
+      background: #e6f4ea;
+      border-color: #bfe6cc;
+    }
+
+    &--inactive {
+      color: #7a1c1c;
+      background: #fdeaea;
+      border-color: #f6caca;
+    }
+  }
+
+  &__empty {
+    padding: 1rem;
+    color: #777;
+    text-align: center;
+  }
+
+  &__details {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px dashed #ddd;
+    border-radius: 8px;
+    background: #fcfcfc;
+
+    &-title {
+      font-size: 0.85rem;
+      color: #666;
+      margin-bottom: 0.25rem;
+    }
+  }
+
+  &__email {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+      "Liberation Mono", "Courier New", monospace;
+  }
+}
